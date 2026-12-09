@@ -17,9 +17,15 @@ It works with both **OpenAI** and **Ollama** (via the `/v1` OpenAI-compatible en
 composer require byjg/llm-api-objects
 ```
 
+The examples send the request with `openai-php/client`, which is not installed by this package:
+
+```bash
+composer require openai-php/client
+```
+
 ## Requirements
 
-- PHP 8.3+
+- PHP 8.3 to 8.6
 
 ## Connecting to OpenAI
 
@@ -42,6 +48,9 @@ $client = OpenAI::factory()
     ->withBaseUri('http://localhost:11434/v1')
     ->make();
 ```
+
+The `/v1` endpoint ignores the Ollama `options` that `setParameter()` sets; see
+[Model Parameters](model-parameters.md) for how to apply them.
 
 ## Your First Request
 

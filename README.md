@@ -6,7 +6,7 @@ tags: [php, ai]
 
 # LLM API Objects
 
-Typed PHP objects for Chat Completions requests (messages, tools, tool calls) that work with both OpenAI and Ollama.
+Typed PHP objects for Chat Completions requests (messages, tools, tool calls).
 Works with both OpenAI and Ollama (via the `/v1` OpenAI-compatible endpoint) using the [`openai-php/client`](https://github.com/openai-php/client).
 
 [![Sponsor](https://img.shields.io/badge/Sponsor-%23ea4aaa?logo=githubsponsors&logoColor=white&labelColor=0d1117)](https://github.com/sponsors/byjg)
@@ -39,7 +39,7 @@ the call.
 - Automatic message splitting when content exceeds a token limit
 - Delimiter-based message partitioning
 - Compatible with OpenAI and Ollama (`/v1` endpoint)
-- Ollama model tuning parameters via `ModelFileParameters`
+- Ollama model tuning parameters via `ModelFileParameters` (read by Ollama's native `/api/chat`, not by `/v1`)
 - Jira XML/RSS importers to seed conversation context
 
 ## Documentation

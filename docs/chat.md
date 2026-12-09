@@ -52,12 +52,13 @@ $result = $client->chat()->create($chat->toApi());
 ```
 
 :::info
-When Ollama `ModelFileParameters` are set, the key is named `options` (not `parameters`) because that is the key Ollama's API expects. `Chat::toApi()` performs this remapping automatically.
+When Ollama `ModelFileParameters` are set, the key is named `options` (not `parameters`) because that is the key Ollama's native `/api/chat` endpoint expects. `Chat::toApi()` performs this remapping automatically. The OpenAI-compatible `/v1` endpoint ignores `options`: see [Model Parameters](model-parameters.md).
 :::
 
 ## System Prompt
 
-Set a system prompt via the `system` constructor argument. It is prepended to `messages` as the first entry with `role=system`:
+Set a system prompt via the `system` constructor argument. It is prepended to `messages` as the first entry with `role=system`.
+It is always sent whole, as a single message: unlike a `Message`, it is never split by `maxTokens`.
 
 ```php
 $chat = new Chat(
@@ -109,7 +110,7 @@ $chat->setToolChoice(ToolChoice::Auto);
 
 ## Ollama Model Parameters
 
-Use `setParameter()` to set Ollama-specific generation parameters. These are serialized under the `options` key:
+Use `setParameter()` to set Ollama-specific generation parameters. These are serialized under the `options` key, which only Ollama's native `/api/chat` endpoint reads; the `/v1` endpoint ignores it (see [Model Parameters](model-parameters.md)):
 
 ```php
 use ByJG\LlmApiObjects\Enum\ModelFileParameters;
