@@ -46,7 +46,7 @@ class JiraRSSCommentsImporter
             $description = strip_tags($item['description']);
             $texto =
                 "Nome do ticket: {$item['title']}\n" .
-                "comentário: {$description}}\n" .
+                "comentário: {$description}\n" .
                 "autor do comentário: {$item['author']}\n" .
                 "data do comentário: {$item['pubdate']}\n" .
                 "\n";

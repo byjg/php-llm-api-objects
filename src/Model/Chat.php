@@ -16,9 +16,9 @@ class Chat extends Model
             unset($apiAr['parameters']);
         }
 
+        // The system prompt is sent whole, as one message: it is never split by maxTokens like a Message is.
         if (!empty($this->system)) {
-            $systemMessage = new Message(role: Role::System, message: $this->system);
-            array_unshift($apiAr['messages'], $systemMessage->toApi()[0]);
+            array_unshift($apiAr['messages'], ['role' => Role::System->value, 'content' => $this->system]);
         }
 
         return $apiAr;

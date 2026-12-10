@@ -1,8 +1,5 @@
 # Changelog - Version 7.0
 
-> **Status: in development.** This document tracks changes landing on the `7.0` branch.
-> Nothing here is released yet, and the contents may still change.
-
 ## Breaking Changes
 
 ### Enum cases renamed to PascalCase
@@ -24,6 +21,12 @@ library. It is removed; Ollama is still supported through its OpenAI-compatible 
 (see [Getting Started](docs/getting-started.md)). Code that referenced the class only has to
 drop the reference.
 
+## Bug Fixes
+
+- `Chat::toApi()` kept only the first `maxTokens` chunk (2048 words by default) of the `system`
+  prompt and silently dropped the rest. The system prompt is now sent whole, as one message.
+- `JiraRSSCommentsImporter::toMessages()` appended a stray `}` to every comment text.
+
 ## Requirements
 
 - PHP 8.3, 8.4, 8.5 and 8.6 are now supported: `"php": ">=8.3 <8.7"`.
@@ -32,9 +35,6 @@ drop the reference.
 ### ByJG dependencies
 
 - `byjg/anydataset-xml` is now `^7.0`.
-
-While 7.0 is unreleased these resolve to `7.0.x-dev` from each component's
-`7.0` branch, via `minimum-stability: dev` with `prefer-stable: true`.
 
 ## Toolchain
 

@@ -7,7 +7,7 @@ sidebar_position: 5
 
 # Model Parameters
 
-`ModelFileParameters` is an enum of generation parameters that Ollama exposes via its Modelfile. These parameters are serialized under the `options` key in the `toApi()` output (which is what Ollama's `/v1` endpoint expects).
+`ModelFileParameters` is an enum of generation parameters that Ollama exposes via its Modelfile. These parameters are serialized under the `options` key in the `toApi()` output, the key Ollama's **native** `/api/chat` endpoint reads.
 
 ```php
 use ByJG\LlmApiObjects\Enum\ModelFileParameters;
@@ -17,8 +17,20 @@ $chat->setParameter(ModelFileParameters::Temperature, 0.7);
 
 `setParameter()` validates the value before accepting it. Passing an invalid value throws `\InvalidArgumentException`.
 
-:::warning
-These parameters are Ollama-specific. They are sent under the `options` key, which is not a standard OpenAI API field. If you use this with the OpenAI API directly, the extra `options` key will be ignored or may cause an error.
+:::warning Not read by the `/v1` endpoint
+`options` is not an OpenAI field, and Ollama's OpenAI-compatible `/v1/chat/completions` endpoint
+does not read it: it builds its options only from the standard fields (`temperature`, `top_p`,
+`seed`, `stop`, `max_tokens`, `frequency_penalty`, `presence_penalty`), which `Chat` does not set.
+So with the `/v1` setup in [Getting Started](getting-started.md), these parameters have no effect.
+The OpenAI API may ignore the `options` key or reject the request.
+
+To apply them:
+
+- send the `toApi()` payload to Ollama's native `/api/chat` endpoint, which reads `options`; or
+- keep `/v1` and set them in a Modelfile (`PARAMETER num_ctx 8192`), then create a model from it
+  (`ollama create`) and use that model's name. This is how Ollama's
+  [OpenAI compatibility](https://docs.ollama.com/api/openai-compatibility) page says to set the
+  context size.
 :::
 
 ## Parameter Reference

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="0.92">
+    <channel>
+        <title>Jira comments</title>
+        <item>
+            <title>PROJ-1: Login fails</title>
+            <link>https://jira.example.com/browse/PROJ-1</link>
+            <pubDate>Mon, 7 Dec 2026 10:15:00 +0000</pubDate>
+            <author>Jane Doe</author>
+            <description>&lt;p&gt;Reproduced on staging.&lt;/p&gt;</description>
+            <guid>comment-1</guid>
+        </item>
+    </channel>
+</rss>

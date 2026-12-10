@@ -46,6 +46,23 @@ class ChatTest extends TestCase
         $this->assertSame('user', $api['messages'][1]['role']);
     }
 
+    public function testLongSystemPromptIsSentWhole(): void
+    {
+        // Longer than Message's default maxTokens (2048 words)
+        $system = trim(str_repeat('Always answer politely. ', 1000));
+
+        $chat = new Chat(
+            model: 'gpt-4o',
+            messages: [new Message(role: Role::User, message: 'Hi')],
+            system: $system,
+        );
+        $api = $chat->toApi();
+
+        $this->assertCount(2, $api['messages']);
+        $this->assertSame(['role' => 'system', 'content' => $system], $api['messages'][0]);
+        $this->assertSame('user', $api['messages'][1]['role']);
+    }
+
     public function testMessageRolesAreStrings(): void
     {
         $chat = new Chat(model: 'gpt-4o', messages: [
