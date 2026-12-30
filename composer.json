@@ -20,7 +20,7 @@
         "byjg/anydataset-xml": "^7.0"
     },
     "require-dev": {
-        "openai-php/client": "^v0.19",
+        "openai-php/client": "^v0.22",
 
         "phpunit/phpunit": "^12.5",
         "psalm/phar": "^6.16"
